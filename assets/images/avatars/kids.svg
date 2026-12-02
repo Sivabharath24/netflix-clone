@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="bg-kids" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5c518"/>
+      <stop offset="55%" stop-color="#46d369"/>
+      <stop offset="100%" stop-color="#00a8e8"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="12" fill="url(#bg-kids)"/>
+  <text x="100" y="118" font-family="Inter, Arial, sans-serif" font-size="56" font-weight="900" text-anchor="middle" fill="#ffffff" letter-spacing="2">KIDS</text>
+</svg>

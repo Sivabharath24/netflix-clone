@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Profile Gate -->
+    <div id="profile-gate">
+        <h2>Who's watching?</h2>
+        <div class="profiles-container">
+            <div class="profile-card" onclick="selectProfile('Siva', 'assets/images/avatars/siva.svg')">
+                <img src="assets/images/avatars/siva.svg" alt="Siva">
+                <span>Siva</span>
+            </div>
+            <div class="profile-card" onclick="selectProfile('Guest', 'assets/images/avatars/guest.svg')">
+                <img src="assets/images/avatars/guest.svg" alt="Guest">
+                <span>Guest</span>
+            </div>
+            <div class="profile-card" onclick="selectProfile('Kids', 'assets/images/avatars/kids.svg')">
+                <img src="assets/images/avatars/kids.svg" alt="Kids">
+                <span>Kids</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Wrapper -->
+    <div id="main-app" class="hidden">
+        <!-- Navbar -->
+        <nav id="navbar" class="navbar">
+            <div class="nav-left">
+                <img src="assets/images/title_logos/netflix.png" alt="Netflix" class="logo">
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link" id="nav-home">Home</a></li>
+                    <li><a href="#series" class="nav-link">TV Shows</a></li>
+                    <li><a href="#movies" class="nav-link">Movies</a></li>
+                    <li><a href="#movies" class="nav-link" id="nav-new-popular">New & Popular</a></li>
+                    <li><a href="#mylist-row" class="nav-link" id="nav-mylist">My List</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <div class="search-box">
+                    <i class="fas fa-search nav-icon" id="search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Titles, people, genres">
+                </div>
+                <span class="kids-text" id="kids-btn" title="Switch to Kids profile">Kids</span>
+                <i class="fas fa-bell nav-icon" id="bell-btn" title="Notifications"></i>
+                <div class="profile" id="profile-menu-toggle" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                    <img id="active-profile-img" src="assets/images/avatars/siva.svg" alt="Profile" class="profile-img">
+                    <i class="fas fa-caret-down"></i>
+                    <div class="profile-dropdown hidden" id="profile-dropdown">
+                        <div class="profile-dropdown-item" onclick="event.stopPropagation(); selectProfile('Siva', 'assets/images/avatars/siva.svg')">
+                            <img src="assets/images/avatars/siva.svg" alt="Siva">
+                            <span>Siva</span>
+                        </div>
+                        <div class="profile-dropdown-item" onclick="event.stopPropagation(); selectProfile('Guest', 'assets/images/avatars/guest.svg')">
+                            <img src="assets/images/avatars/guest.svg" alt="Guest">
+                            <span>Guest</span>
+                        </div>
+                        <div class="profile-dropdown-item" onclick="event.stopPropagation(); selectProfile('Kids', 'assets/images/avatars/kids.svg')">
+                            <img src="assets/images/avatars/kids.svg" alt="Kids">
+                            <span>Kids</span>
+                        </div>
+                        <div class="profile-dropdown-divider"></div>
+                        <div class="profile-dropdown-action" id="switch-profile-btn">Switch Profiles</div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="hero">
+            <video class="hero-video" autoplay loop muted playsinline>
+                <!-- Try to play the local video, fallback to image if missing -->
+                <source src="assets/videos/the-batman.mp4" type="video/mp4">
+            </video>
+            <div class="hero-gradient"></div>
+            
+            <div class="hero-content">
+                <div class="top-10-badge">
+                    <div class="t10-square">TOP<br>10</div>
+                    <span>#1 in Movies Today</span>
+                </div>
+                <img src="assets/images/title_logos/the-batman.png" alt="The Batman" class="hero-title-logo">
+                <p class="hero-description">
+                    When the Riddler, a sadistic serial killer, begins murdering key political figures in Gotham, Batman is forced to investigate the city's hidden corruption and question his family's involvement.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-play"><i class="fas fa-play"></i> Play</button>
+                    <button class="btn btn-more"><i class="fas fa-info-circle"></i> More Info</button>
+                </div>
+            </div>
+            <div class="hero-fade-bottom"></div>
+        </header>
+
+        <!-- Main Content: Movie Rows -->
+        <main class="main-content">
+            <p id="search-empty" class="search-empty hidden">No titles match your search.</p>
+            <!-- My List Row (Dynamically populated) -->
+            <div class="movie-row hidden" id="mylist-row">
+                <h2 class="row-title">My List</h2>
+                <div class="slider-container">
+                    <button class="handle left-handle"><i class="fas fa-chevron-left"></i></button>
+                    <div class="row-posters" id="mylist-posters">
+                        <!-- Populated via JS -->
+                    </div>
+                    <button class="handle right-handle"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Hollywood Movies Category -->
+            <div class="movie-row" id="movies">
+                <h2 class="row-title">Hollywood Movies</h2>
+                <div class="slider-container">
+                    <button class="handle left-handle"><i class="fas fa-chevron-left"></i></button>
+                    <div class="row-posters">
+                        <div class="poster-item" data-title="Interstellar"><img src="assets/images/title_logos/n%20for%20netflix.png" alt="N" class="netflix-badge"><img src="assets/images/posters/hollywood/interstellar.jpg" alt="Interstellar" class="poster"></div>
+                        <div class="poster-item" data-title="Dune Part 1"><img src="assets/images/posters/hollywood/dune.jpg" alt="Dune Part 1" class="poster"></div>
+                        <div class="poster-item" data-title="Taxi Driver"><img src="assets/images/posters/hollywood/taxi-driver.jpg" alt="Taxi Driver" class="poster"></div>
+                        <div class="poster-item" data-title="Kill Bill 1"><img src="assets/images/title_logos/n%20for%20netflix.png" alt="N" class="netflix-badge"><img src="assets/images/posters/hollywood/kill-bill.jpg" alt="Kill Bill 1" class="poster"></div>
+                        <div class="poster-item" data-title="Fight Club"><img src="assets/images/posters/hollywood/fight-club.jpeg" alt="Fight Club" class="poster"></div>
+                        <div class="poster-item" data-title="The Good The Bad The Ugly"><img src="assets/images/posters/hollywood/the-good-the-bad-the-ugly.jpg" alt="The Good The Bad The Ugly" class="poster"></div>
+                        <div class="poster-item" data-title="Oldboy"><img src="assets/images/posters/hollywood/oldboy.jpg" alt="Oldboy" class="poster"></div>
+                        <div class="poster-item" data-title="La La Land"><img src="assets/images/posters/hollywood/la-la-land.jpg" alt="La La Land" class="poster"></div>
+                        <div class="poster-item" data-title="Spiderman BND"><img src="assets/images/posters/hollywood/spiderman-bnd.jpg" alt="Spiderman BND" class="poster"></div>
+                    </div>
+                    <button class="handle right-handle"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Tamil Movies Category -->
+            <div class="movie-row">
+                <h2 class="row-title">Tamil Movies</h2>
+                <div class="slider-container">
+                    <button class="handle left-handle"><i class="fas fa-chevron-left"></i></button>
+                    <div class="row-posters">
+                        <div class="poster-item" data-title="96"><img src="assets/images/posters/tamil/96.jpg" alt="96" class="poster"></div>
+                        <div class="poster-item" data-title="Vikram"><img src="assets/images/posters/tamil/vikram.jpg" alt="Vikram" class="poster"></div>
+                        <div class="poster-item" data-title="13B"><img src="assets/images/posters/tamil/13b.jpg" alt="13B" class="poster"></div>
+                        <div class="poster-item" data-title="Thuppakki"><img src="assets/images/title_logos/n%20for%20netflix.png" alt="N" class="netflix-badge"><img src="assets/images/posters/tamil/thuppakki.jpg" alt="Thuppakki" class="poster"></div>
+                        <div class="poster-item" data-title="Demonte Colony"><img src="assets/images/posters/tamil/demonte-colony.jpeg" alt="Demonte Colony" class="poster"></div>
+                        <div class="poster-item" data-title="Aavesham"><img src="assets/images/posters/tamil/aavesham.jpg" alt="Aavesham" class="poster"></div>
+                    </div>
+                    <button class="handle right-handle"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Series Category -->
+            <div class="movie-row" id="series">
+                <h2 class="row-title">Series</h2>
+                <div class="slider-container">
+                    <button class="handle left-handle"><i class="fas fa-chevron-left"></i></button>
+                    <div class="row-posters">
+                        <div class="poster-item" data-title="Scam 1992"><img src="assets/images/posters/series/scam-1992.png" alt="Scam 1992" class="poster"></div>
+                        <div class="poster-item" data-title="Peaky Blinders"><img src="assets/images/title_logos/n%20for%20netflix.png" alt="N" class="netflix-badge"><img src="assets/images/posters/series/peaky-blinders.jpeg" alt="Peaky Blinders" class="poster"></div>
+                        <div class="poster-item" data-title="Breaking Bad"><img src="assets/images/posters/series/breaking-bad.jpg" alt="Breaking Bad" class="poster"></div>
+                        <div class="poster-item" data-title="Friends"><img src="assets/images/title_logos/n%20for%20netflix.png" alt="N" class="netflix-badge"><img src="assets/images/posters/series/friends.jpg" alt="Friends" class="poster"></div>
+                        <div class="poster-item" data-title="Dexter"><img src="assets/images/posters/series/dexter.jpg" alt="Dexter" class="poster"></div>
+                    </div>
+                    <button class="handle right-handle"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </main>
+    </div> <!-- End Main App Wrapper -->
+
+    <!-- Hover Card Portal -->
+    <div id="hover-card">
+        <div class="hover-card-video-wrapper">
+            <img id="hc-image" src="" alt="">
+        </div>
+        <div class="hover-card-info">
+            <div class="hc-actions">
+                <div class="hc-btn hc-play" title="Play"><i class="fas fa-play"></i></div>
+                <div class="hc-btn hc-add" title="Add to My List"><i class="fas fa-plus"></i></div>
+                <div class="hc-btn hc-like" title="I like this"><i class="fas fa-thumbs-up"></i></div>
+                <div class="hc-btn hc-more" title="More Info" style="margin-left: auto;"><i class="fas fa-chevron-down"></i></div>
+            </div>
+            <h4 id="hc-title" style="margin-bottom: 8px; font-size: 1.1rem; font-weight: 700; color: white;"></h4>
+            <div class="hc-meta">
+                <span class="hc-match">98% Match</span>
+                <span class="hc-rating">U/A 16+</span>
+                <span class="hc-duration">2h 15m</span>
+                <span class="hc-hd">HD</span>
+            </div>
+            <div class="hc-tags">
+                Action &bull; Thriller &bull; Dark
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="videoModal" class="modal hidden player-modal">
+        <div class="player-container show-controls" id="playerContainer">
+            <video id="moviePlayer" class="custom-video">
+                Your browser does not support the video tag.
+            </video>
+            
+            <div class="player-controls-overlay" id="playerControls">
+                <!-- Top Bar -->
+                <div class="player-top-bar">
+                    <button class="player-back-btn" id="closeVideoBtn"><i class="fas fa-arrow-left"></i></button>
+                    <h2 class="player-title" id="playerTitle">Movie Title</h2>
+                    <div style="width:40px;"></div> <!-- Spacer -->
+                </div>
+                
+                <!-- Bottom Bar -->
+                <div class="player-bottom-bar">
+                    <!-- Progress Area -->
+                    <div class="progress-area" id="progressArea">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    
+                    <div class="controls-row">
+                        <div class="controls-left">
+                            <button class="player-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
+                            <button class="player-btn" id="muteBtn"><i class="fas fa-volume-up"></i></button>
+                            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05" value="1">
+                            <span class="time-text"><span id="currentTime">0:00</span> <span style="margin: 0 5px; color: #a3a3a3;">/</span> <span id="durationTime">0:00</span></span>
+                        </div>
+                        <div class="controls-right">
+                            <button class="player-btn" id="fullscreenBtn"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="infoModal" class="modal hidden">
+        <div class="modal-content info-content" style="background-color: #181818; color: white; padding: 40px; text-align: left; max-width: 800px; margin: auto;">
+            <span class="close-btn" id="closeInfo" style="top: 10px; right: 20px;">&times;</span>
+            <h2 id="infoTitle" style="margin-bottom: 12px; font-size: 2.5rem; text-align: center;">Movie Title</h2>
+            <div id="infoMeta" class="info-meta"></div>
+            <div class="info-actions">
+                <button class="btn btn-play" id="infoPlayBtn"><i class="fas fa-play"></i> Play</button>
+                <button class="btn btn-more" id="infoAddBtn"><i class="fas fa-plus"></i> My List</button>
+            </div>
+            <p id="infoDescription" style="font-size: 1.2rem; line-height: 1.5; color: #d2d2d2; margin-bottom: 20px;"></p>
+            <div style="font-size: 1rem; line-height: 1.6; color: #a3a3a3;">
+                <p><strong>Cast:</strong> <span id="infoCast">N/A</span></p>
+                <p><strong>Crew:</strong> <span id="infoCrew">N/A</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
